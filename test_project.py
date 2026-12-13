@@ -13,6 +13,11 @@ import main
 }
 
 
+def test_read_raises_for_missing_input_file(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        main.읽기(tmp_path / "missing.csv")
+
+
 def test_sleep_duration_on_same_day_and_across_midnight():
     assert main.수면시간을_시간으로("14:30~17:30") == 3
     assert main.수면시간을_시간으로("23:30~05:30") == 6
