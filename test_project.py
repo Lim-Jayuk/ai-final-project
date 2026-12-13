@@ -1,3 +1,5 @@
+import csv
+
 import pytest
 import main
 
@@ -57,3 +59,22 @@ def test_monthly_comparison_reports_counts_and_averages(capsys):
     output = capsys.readouterr().out
     assert "2026-03: 2건, 평균 5.0 시간" in output
     assert "2026-04: 1건, 평균 8.0 시간" in output
+
+
+def test_monthly_summary_exports_csv_in_month_order(tmp_path):
+    rows = [
+        ("2026-04-01", "밤잠", 8),
+        ("2026-03-03", "밤잠", 6),
+        ("2026-03-04", "낮잠", 4),
+    ]
+    output_path = tmp_path / "monthly_summary.csv"
+
+    main.월별_결과를_CSV로_저장(rows, output_path, "시간")
+
+    with open(output_path, newline="", encoding="utf-8-sig") as file:
+        exported = list(csv.DictReader(file))
+
+    assert exported == [
+        {"월": "2026-03", "기록 건수": "2", "평균 수치 (시간)": "5.0"},
+        {"월": "2026-04", "기록 건수": "1", "평균 수치 (시간)": "8.0"},
+    ]
