@@ -60,7 +60,7 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            값 = 수면시간을_시간으로(원값) if 설정["이름"] == "수면기록" and "~" in 원값 else int(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
