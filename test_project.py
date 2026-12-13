@@ -43,3 +43,17 @@ def test_clean_parses_sleep_intervals_and_keeps_maximum():
         "숫자가 아님": 0,
         "범위 밖": 0,
     }
+
+
+def test_monthly_comparison_reports_counts_and_averages(capsys):
+    rows = [
+        ("2026-03-03", "밤잠", 6),
+        ("2026-03-04", "낮잠", 4),
+        ("2026-04-01", "밤잠", 8),
+    ]
+
+    main.분석하고_출력하기(rows, {"단위": "시간"})
+
+    output = capsys.readouterr().out
+    assert "2026-03: 2건, 평균 5.0 시간" in output
+    assert "2026-04: 1건, 평균 8.0 시간" in output
